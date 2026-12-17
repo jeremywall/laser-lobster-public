@@ -62,7 +62,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <section class="band"><div class="in">
 <figure>
 <div class="scroll">
-<svg viewBox="0 0 1230 720" role="img" aria-label="Flow of the harness: a person labels an issue ready, harness.yml opens a pull request, checks.yml runs, harness-automerge.yml merges it into main, which deploys to beta and updates the Release to prod pull request; a person merges that into release, which deploys prod and is tagged by release-tag.yml.">
+<svg viewBox="0 0 1230 790" role="img" aria-label="Flow of the harness: a person labels an issue ready, harness.yml opens a pull request, checks.yml runs, harness-automerge.yml merges it into main, which deploys to beta and updates the Release to prod pull request; a person merges that into release, which deploys prod and is tagged by release-tag.yml.">
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--hot)"/></marker>
@@ -98,30 +98,30 @@ code{font-size:.92em;overflow-wrap:anywhere}
 {
 const svgNS='http://www.w3.org/2000/svg';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const W=170,H=58,col=[120,350,580,810,1040];
-const lanes=[['You',20,120],['GitHub',150,270,'Actions'],['Branches',430,280,'and sites']];
+const W=180,H=58,col=[110,340,570,800,1030];
+const lanes=[['You',20,112],['GitHub',142,260,'Actions'],['Branches',412,363,'and sites']];
 document.getElementById('lanes').innerHTML=lanes.map(([a,y,h,b])=>
  `<rect x="0" y="${y}" width="1230" height="${h}" rx="8" style="fill:var(--lane)"/>
   <text class="lane" x="16" y="${y+28}">${a}</text>${b?`<text class="lane" x="16" y="${y+46}">${b}</text>`:''}`).join('');
 
 // kind: you | wf | hot | br
 const N=[
- ['You',col[0],50,'Add harness:ready','to an issue'],
- ['You',col[1],50,'Comment @claude','on a harness PR'],
- ['You',col[4],50,'Merge Release to prod','when beta looks good'],
- ['wf',col[0],190,'harness.yml','on label or daily sweep'],
- ['wf',col[1],190,'claude.yml','makes the asked change'],
- ['hot',col[2],190,'harness-automerge.yml','merges once checks pass'],
- ['wf',col[3],190,'release-pr.yml','opens or updates it'],
- ['wf',155,320,'harness-cleanup.yml','clears labels on merge',150],
+ ['You',col[0],46,'Add harness:ready','to an issue'],
+ ['You',col[1],46,'Comment @claude','on a harness PR'],
+ ['You',col[4],46,'Merge Release to prod','when beta looks good'],
+ ['wf',col[0],175,'harness.yml','on label or daily sweep'],
+ ['wf',col[1],175,'claude.yml','makes the asked change'],
+ ['hot',col[2],175,'harness-automerge.yml','merges once checks pass'],
+ ['wf',col[3],175,'release-pr.yml','opens or updates it'],
  ['wf',col[1],320,'checks.yml','typecheck, test, build'],
- ['br',col[0],470,'harness/issue-n PR','opened by claude[bot]'],
- ['br',col[2],470,'main',''],
- ['br',col[3],470,'Release to prod PR','main into release'],
- ['br',col[4],470,'release',''],
- ['br',col[2],610,'Beta site','Railway'],
- ['br',col[3],610,'Prod site','Railway'],
- ['wf',col[4],610,'release-tag.yml','tags it, writes notes']
+ ['wf',col[3],320,'harness-cleanup.yml','clears labels on merge'],
+ ['br',col[0],460,'harness/issue-n PR','opened by claude[bot]'],
+ ['br',col[2],460,'main',''],
+ ['br',col[4],460,'Release to prod PR','main into release'],
+ ['br',col[4],580,'release',''],
+ ['br',col[2],580,'Beta site','Railway'],
+ ['br',col[3],580,'Prod site','Railway'],
+ ['wf',col[4],700,'release-tag.yml','tags it, writes notes']
 ];
 document.getElementById('nodes').innerHTML=N.map(([k,x,y,t,s,w=W])=>{
  const fill=k==='You'?'var(--you)':k==='hot'?'var(--hot)':'var(--panel)';
@@ -131,27 +131,25 @@ document.getElementById('nodes').innerHTML=N.map(([k,x,y,t,s,w=W])=>{
  return `<g class="${k==='You'?'w':k==='hot'?'k':''}"><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="${rx}" style="fill:${fill};stroke:${stroke};stroke-width:1.4"/>
  <text class="t" x="${cx}" y="${ty}" text-anchor="middle">${esc(t)}</text>${s?`<text class="s" x="${cx}" y="${y+43}" text-anchor="middle">${esc(s)}</text>`:''}</g>`}).join('');
 
-// [x1,y1,x2,y2,label,lx,ly,anchor,hot,dashed]
+// [path,label,lx,ly,anchor,hot,dashed]
 const E=[
- [205,108,205,188,'starts',213,152,'start'],
- [140,248,140,468,'pushes branch, opens PR',148,452,'start'],
- [435,108,435,188,'starts',443,152,'start'],
- [365,248,300,468,'pushes to the branch',356,294,'end'],
- [290,492,352,380,'starts',330,452,'start'],
- [520,330,604,250,'passed',572,312,'start',1],
- [665,248,665,468,'merges',673,300,'start',1],
- [750,219,808,219,'runs',779,210,'middle',1],
- [895,248,895,468,'opens or updates',903,300,'start'],
- [1100,108,962,468,'merges',1040,300,'start'],
- [980,499,1038,499,'',0,0],
- [665,528,665,608,'deploys',673,574,'start'],
- [1060,528,972,608,'deploys',1000,560,'end'],
- [1150,528,1150,608,'starts',1158,574,'start'],
- ['M620 188V168H270V186','after the merge, the next queued run starts',445,163,'middle',1,1]
+ ['M200 104V173','starts',208,124,'start'],
+ ['M430 104V173','starts',438,124,'start'],
+ ['M1120 104V458','merges',1128,300,'start'],
+ ['M200 233V458','pushes branch, opens PR',192,300,'end'],
+ ['M340 222H315V476H292','pushes to the branch',323,428,'start'],
+ ['M290 504H470V380','starts',478,445,'start'],
+ ['M520 349H620V235','passed',528,340,'start',1],
+ ['M710 233V458','merges',718,350,'start',1],
+ ['M750 204H798','runs',774,196,'middle',1],
+ ['M980 204H1005V489H1028','opens or updates',997,300,'end'],
+ ['M1120 518V578','moves',1128,553,'start'],
+ ['M660 518V578','deploys',668,553,'start'],
+ ['M1030 609H982','deploys',1006,598,'middle'],
+ ['M1120 638V698','starts',1128,673,'start'],
+ ['M735 175V158H260V173','after the merge, the next run starts',455,152,'start',1,1]
 ];
-document.getElementById('edges').innerHTML=E.map(e=>typeof e[0]==='string'?
- `<path class="e h d" d="${e[0]}" marker-end="url(#ah)"/><text class="lbl h" x="${e[2]}" y="${e[3]}" text-anchor="${e[4]}">${esc(e[1])}</text>`:((([x1,y1,x2,y2,l,lx,ly,an,h])=>
- `<line class="e${h?' h':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${h?'ah':'a'})"/>${l?`<text class="lbl${h?' h':''}" x="${lx}" y="${ly}" text-anchor="${an}">${esc(l)}</text>`:''}`)(e))).join('');
+document.getElementById('edges').innerHTML=E.map(([d,,,,,h,x])=>`<path class="e${h?' h':''}${x?' d':''}" d="${d}" marker-end="url(#${h?'ah':'a'})"/>`).join('')+E.map(([,l,x,y,an,h])=>`<text class="lbl${h?' h':''}" x="${x}" y="${y}" text-anchor="${an}">${esc(l)}</text>`).join('');
 
 const steps=[
  ['File an issue','Pick a template: Bug, New game, Feature or Harness. It adds a ticket: label.'],
