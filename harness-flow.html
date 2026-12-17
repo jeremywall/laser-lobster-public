@@ -49,6 +49,15 @@ tr.h td:first-child{color:var(--hotink)}
 .notes p{margin:0;color:var(--soft);font-size:16px}
 code{font-size:.92em;overflow-wrap:anywhere}
 .alt{background:var(--lane)}
+.key{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:16px 0 0;font-size:14px}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{flex:none;width:36px;height:20px;border:1.4px solid var(--ink);border-radius:4px;background:var(--panel)}
+.key .you{background:var(--you);border-color:var(--you)}
+.key .hot{background:var(--hot);border-color:var(--hot)}
+.key .br{border-radius:10px}
+.key .ln{height:0;border:0;border-top:2px solid var(--ink);border-radius:0;background:none}
+.key .ln.h{border-top:2.4px solid var(--hot)}
+.key .ln.d{border-top-style:dashed}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -72,7 +81,16 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <g id="nodes"></g>
 </svg>
 </div>
-<figcaption>Solid boxes are workflows in <code>.github/workflows/</code>, dark boxes are what you do, and rounded boxes are branches, pull requests and sites. <code>harness-cleanup.yml</code> has no arrows: it clears an issue's <code>harness:</code> label when a person merges the pull request that closes it.</figcaption>
+<ul class="key">
+<li><i class="you"></i>Something you do</li>
+<li><i></i>A workflow in <code>.github/workflows/</code></li>
+<li><i class="hot"></i>The auto-merge workflow</li>
+<li><i class="br"></i>A branch, pull request or site</li>
+<li><i class="ln"></i>Starts or leads to</li>
+<li><i class="ln h"></i>The auto-merge path</li>
+<li><i class="ln h d"></i>The queue: the next run starts</li>
+</ul>
+<figcaption><code>harness-cleanup.yml</code> has no arrows: it clears an issue's <code>harness:</code> label when a person merges the pull request that closes it.</figcaption>
 </figure>
 </div></section>
 
