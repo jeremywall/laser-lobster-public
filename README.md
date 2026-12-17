@@ -7,7 +7,7 @@ changes only when you merge the "Release to prod" pull request.
 
 This is how the Laser Lobster Games repository, which is private, builds its games with [Claude Code](https://claude.com/claude-code) in GitHub Actions.
 
-The same page as a styled web page is in [harness-flow.html](harness-flow.html): download it and open it in a browser.
+The same page as a styled web page: **[jeremywall.github.io/laser-lobster-public/harness-flow.html](https://jeremywall.github.io/laser-lobster-public/harness-flow.html)**
 
 ```mermaid
 flowchart TB
