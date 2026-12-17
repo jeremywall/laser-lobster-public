@@ -55,15 +55,15 @@ flowchart TB
   rel -- "Railway deploys" --> prod
   rel -- starts --> tag
 
-  classDef person fill:#0b1f4b,color:#fff,stroke:#0b1f4b
-  classDef hot fill:#e0115f,color:#fff,stroke:#e0115f
+  classDef person fill:#10223a,color:#fff,stroke:#10223a
+  classDef hot fill:#ff7a1a,color:#10223a,stroke:#ff7a1a
   class ready,mention,release person
   class automerge hot
-  linkStyle 5,6,7,8 stroke:#e0115f,stroke-width:2px
+  linkStyle 5,6,7,8 stroke:#ff7a1a,stroke-width:2px
 ```
 
 Dark boxes are what you do, square boxes are workflows in `.github/workflows/`, and rounded boxes
-are branches, pull requests and sites. The magenta path is auto-merge and the queue.
+are branches, pull requests and sites. The orange path is auto-merge and the queue.
 
 ## The life of an issue
 
