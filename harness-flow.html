@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e6ebf7);--soft:light-dark(#4a5a80,#a9b5d3);--lane:light-dark(#f1f4fa,#0c1838);--panel:light-dark(#fff,#13234f);--you:light-dark(#0b1f4b,#3d5fb8);--hot:#e0115f;--line:light-dark(#d5dcea,#22325e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:#0b1f4b;color:#fff}
+:root[data-theme=dark] header{background:#0f2a66}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#0f2a66}}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+header p{max-width:62ch;margin:16px 0 0;color:#d7def0;font-size:17px}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+figure{margin:0}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:920px;height:auto}
+figcaption{color:var(--soft);font-size:14px;margin-top:12px;max-width:80ch}
+.t{font:700 13px "Red Hat Display",system-ui,sans-serif;fill:var(--ink)}
+.s{font:400 12px "Red Hat Text",system-ui,sans-serif;fill:var(--soft)}
+.w .t,.w .s{fill:#fff}
+.lbl{font:600 12px "Red Hat Text",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--lane);stroke-width:5px;stroke-linejoin:round}
+.lbl.h{fill:var(--hot)}
+.lane{font:700 13px "Red Hat Display",system-ui,sans-serif;fill:var(--soft)}
+.e{stroke:var(--ink);stroke-width:1.6;fill:none}
+.e.h{stroke:var(--hot);stroke-width:2.4}
+.e.d{stroke-dasharray:5 4}
+ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+ol li{background:var(--bg);padding:16px 18px}
+ol b{display:block;font-family:"Red Hat Display",system-ui,sans-serif;font-size:18px;margin-bottom:4px}
+ol li.h b{color:var(--hot)}
+ol li span{color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+tr.h td:first-child{color:var(--hot)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 40px}
+.notes h3{font:700 18px/1.2 "Red Hat Display",system-ui,sans-serif;margin:0 0 6px}
+.notes p{margin:0;color:var(--soft)}
+code{font-size:.92em;overflow-wrap:anywhere}
+.alt{background:var(--lane)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>An issue reaches beta with no one touching it; prod waits for you</h1>
+<p>Add <code>harness:ready</code> and Claude builds it, checks run, and the pull request merges itself into <code>main</code>, which Railway deploys to beta. Mark several ready and they queue, each starting once the one before it has merged. Prod changes only when you merge the Release to prod pull request. The auto-merge and queue paths are in magenta.</p>
+<p>This is how the Laser Lobster Games repository, which is private, builds its games with <a href="https://claude.com/claude-code" style="color:#fff">Claude Code</a> in GitHub Actions.</p>
+</div></header>
+
+<section class="band"><div class="in">
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1230 720" role="img" aria-label="Flow of the harness: a person labels an issue ready, harness.yml opens a pull request, checks.yml runs, harness-automerge.yml merges it into main, which deploys to beta and updates the Release to prod pull request; a person merges that into release, which deploys prod and is tagged by release-tag.yml.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--hot)"/></marker>
+</defs>
+<g id="lanes"></g>
+<g id="edges"></g>
+<g id="nodes"></g>
+</svg>
+</div>
+<figcaption>Solid boxes are workflows in <code>.github/workflows/</code>, dark boxes are what you do, and rounded boxes are branches, pull requests and sites. <code>harness-cleanup.yml</code> has no arrows: it clears an issue's <code>harness:</code> label when a person merges the pull request that closes it.</figcaption>
+</figure>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>The life of an issue</h2>
+<ol id="steps"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Every workflow, what starts it and what it does</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Workflow</th><th>Starts when</th><th>Does</th></tr></thead>
+<tbody id="wf"></tbody>
+</table></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Worth knowing</h2>
+<div class="notes" id="notes"></div>
+</div></section>
+
+<script>
+{
+const svgNS='http://www.w3.org/2000/svg';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const W=170,H=58,col=[120,350,580,810,1040];
+const lanes=[['You',20,120],['GitHub',150,270,'Actions'],['Branches',430,280,'and sites']];
+document.getElementById('lanes').innerHTML=lanes.map(([a,y,h,b])=>
+ `<rect x="0" y="${y}" width="1230" height="${h}" rx="8" style="fill:var(--lane)"/>
+  <text class="lane" x="16" y="${y+28}">${a}</text>${b?`<text class="lane" x="16" y="${y+46}">${b}</text>`:''}`).join('');
+
+// kind: you | wf | hot | br
+const N=[
+ ['You',col[0],50,'Add harness:ready','to an issue'],
+ ['You',col[1],50,'Comment @claude','on a harness PR'],
+ ['You',col[4],50,'Merge Release to prod','when beta looks good'],
+ ['wf',col[0],190,'harness.yml','on label or daily sweep'],
+ ['wf',col[1],190,'claude.yml','makes the asked change'],
+ ['hot',col[2],190,'harness-automerge.yml','merges once checks pass'],
+ ['wf',col[3],190,'release-pr.yml','opens or updates it'],
+ ['wf',155,320,'harness-cleanup.yml','clears labels on merge',150],
+ ['wf',col[1],320,'checks.yml','typecheck, test, build'],
+ ['br',col[0],470,'harness/issue-n PR','opened by claude[bot]'],
+ ['br',col[2],470,'main',''],
+ ['br',col[3],470,'Release to prod PR','main into release'],
+ ['br',col[4],470,'release',''],
+ ['br',col[2],610,'Beta site','Railway'],
+ ['br',col[3],610,'Prod site','Railway'],
+ ['wf',col[4],610,'release-tag.yml','tags it, writes notes']
+];
+document.getElementById('nodes').innerHTML=N.map(([k,x,y,t,s,w=W])=>{
+ const fill=k==='You'?'var(--you)':k==='hot'?'var(--hot)':'var(--panel)';
+ const stroke=k==='br'?'var(--ink)':k==='wf'?'var(--ink)':'none';
+ const rx=k==='br'?29:6;
+ const cx=x+w/2,ty=s?y+25:y+34;
+ return `<g class="${k==='You'||k==='hot'?'w':''}"><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="${rx}" style="fill:${fill};stroke:${stroke};stroke-width:1.4"/>
+ <text class="t" x="${cx}" y="${ty}" text-anchor="middle">${esc(t)}</text>${s?`<text class="s" x="${cx}" y="${y+43}" text-anchor="middle">${esc(s)}</text>`:''}</g>`}).join('');
+
+// [x1,y1,x2,y2,label,lx,ly,anchor,hot,dashed]
+const E=[
+ [205,108,205,188,'starts',213,152,'start'],
+ [140,248,140,468,'pushes branch, opens PR',148,452,'start'],
+ [435,108,435,188,'starts',443,152,'start'],
+ [365,248,300,468,'pushes to the branch',356,294,'end'],
+ [290,492,352,380,'starts',330,452,'start'],
+ [520,330,604,250,'passed',572,312,'start',1],
+ [665,248,665,468,'merges',673,300,'start',1],
+ [750,219,808,219,'runs',779,210,'middle',1],
+ [895,248,895,468,'opens or updates',903,300,'start'],
+ [1100,108,962,468,'merges',1040,300,'start'],
+ [980,499,1038,499,'',0,0],
+ [665,528,665,608,'deploys',673,574,'start'],
+ [1060,528,972,608,'deploys',1000,560,'end'],
+ [1150,528,1150,608,'starts',1158,574,'start'],
+ ['M620 188V168H270V186','after the merge, the next queued run starts',445,163,'middle',1,1]
+];
+document.getElementById('edges').innerHTML=E.map(e=>typeof e[0]==='string'?
+ `<path class="e h d" d="${e[0]}" marker-end="url(#ah)"/><text class="lbl h" x="${e[2]}" y="${e[3]}" text-anchor="${e[4]}">${esc(e[1])}</text>`:((([x1,y1,x2,y2,l,lx,ly,an,h])=>
+ `<line class="e${h?' h':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#${h?'ah':'a'})"/>${l?`<text class="lbl${h?' h':''}" x="${lx}" y="${ly}" text-anchor="${an}">${esc(l)}</text>`:''}`)(e))).join('');
+
+const steps=[
+ ['File an issue','Pick a template: Bug, New game, Feature or Harness. It adds a ticket: label.'],
+ ['Add harness:ready','The only thing that starts work. harness.yml takes the oldest ready issue and marks it harness:in-progress.'],
+ ['Claude builds it','On harness/issue-n: Opus for new games and features, Sonnet for the rest. It bumps versions, runs typecheck, test and build, and opens a PR.'],
+ ['Blocked or failed?','If it has questions it changes nothing and labels harness:blocked. Answer, then add harness:ready again.'],
+ ['Checks run','checks.yml runs typecheck, test and build on the PR. Comment @claude to ask for changes; each push runs checks again.'],
+ ['It merges itself','harness-automerge.yml merges the PR into main once checks pass on its latest commit and closes the issue. Mark it a draft to hold it.',1],
+ ['The next one starts','The run waits for its PR to merge, up to 20 minutes, then ends. The next queued run takes the next oldest ready issue from the updated main.',1],
+ ['Beta, then prod','Railway deploys main to beta. Merge Release to prod when it looks good; Railway deploys prod and release-tag.yml tags it.']
+];
+document.getElementById('steps').innerHTML=steps.map(([b,s,h])=>`<li${h?' class="h"':''}><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+
+const wf=[
+ ['harness.yml','harness:ready added to an issue; daily at 09:17 UTC; Run workflow. Runs queue, up to 100','Works the oldest ready issue with Claude Code, opens a PR and waits for it to merge. One run at a time.'],
+ ['checks.yml','Any pull request; any push to main','pnpm typecheck, test and build.'],
+ ['harness-automerge.yml','A checks.yml run on a pull request finishes','Merges a passing claude[bot] PR from harness/issue-n into main, closes the issues it links, clears their labels and runs release-pr.yml.',1],
+ ['claude.yml','A comment or review on a PR that mentions @claude','Makes the asked change and pushes it to the same branch.'],
+ ['harness-cleanup.yml','A pull request is merged by a person','Removes the harness: label from the issues it closes.'],
+ ['release-pr.yml','A push to main; run by harness-automerge.yml','Opens or updates the one Release to prod PR with versions and changes.'],
+ ['release-tag.yml','The release branch moves','Tags the release and makes a GitHub Release with the notes.']
+];
+document.getElementById('wf').innerHTML=wf.map(([a,b,c,h])=>`<tr${h?' class="h"':''}><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
+
+const notes=[
+ ['Ready issues queue up','Every harness:ready label queues a run (queue: max keeps up to 100). Each run waits for its PR to merge before ending, so the next starts from a main that has it and they don\u2019t conflict.'],
+ ['Auto-merge makes its own follow-ups','It merges with the workflow token, and a merge made that way starts no other workflows and doesn\u2019t act on Closes #n. So it closes the linked issues with a Closed by #n comment, clears their labels and runs release-pr.yml itself.'],
+ ['Only harness PRs merge themselves','It needs a claude[bot] PR from harness/issue-n into main, not a draft, with checks passed on its current commit. Your own PRs and the release PR wait for you.'],
+ ['The harness can\u2019t change workflows','The Claude app can\u2019t push to .github/workflows/, so those tickets end harness:failed. Do them from a local session.'],
+ ['A stuck PR holds the queue 20 minutes','If a PR fails checks, has a conflict or is a draft, the run stops waiting and the next issue starts. Fix that PR with @claude, or close it.'],
+ ['No branch protection','The repo is private on the free plan, so GitHub\u2019s own auto-merge can\u2019t wait for checks. harness-automerge.yml does the waiting.']
+];
+document.getElementById('notes').innerHTML=notes.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
