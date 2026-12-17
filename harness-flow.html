@@ -110,7 +110,7 @@ const N=[
  ['You',col[1],46,'Comment @claude','on a harness PR'],
  ['You',col[4],46,'Merge Release to prod','when beta looks good'],
  ['wf',col[0],200,'harness.yml','on label or daily sweep'],
- ['wf',col[1],175,'claude.yml','makes the asked change'],
+ ['wf',col[1],200,'claude.yml','makes the asked change'],
  ['hot',col[2],175,'harness-automerge.yml','merges once checks pass'],
  ['wf',col[3],175,'release-pr.yml','opens or updates it'],
  ['wf',col[1],320,'checks.yml','typecheck, test, build'],
@@ -134,10 +134,10 @@ document.getElementById('nodes').innerHTML=N.map(([k,x,y,t,s,w=W])=>{
 // [path,label,lx,ly,anchor,hot,dashed]
 const E=[
  ['M200 104V198','starts',208,124,'start'],
- ['M430 104V173','starts',438,124,'start'],
+ ['M430 104V198','starts',438,124,'start'],
  ['M1120 104V458','merges',1128,300,'start'],
  ['M200 258V458','pushes branch, opens PR',192,300,'end'],
- ['M340 222H315V476H292','pushes to the branch',323,428,'start'],
+ ['M340 247H315V476H292','pushes to the branch',323,428,'start'],
  ['M290 504H470V380','starts',478,445,'start'],
  ['M520 349H620V235','passed',528,340,'start',1],
  ['M710 233V458','merges',718,350,'start',1],
